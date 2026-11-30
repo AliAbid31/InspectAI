@@ -1,0 +1,124 @@
+<!-- HEADER FIXE PARTAGÉ -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.5)]">
+  <div class="h-16 w-full px-gutter flex items-center justify-between gap-space-md">
+    <div class="flex items-center gap-space-lg shrink-0">
+      <div class="flex items-center gap-space-sm cursor-pointer" routerLink="/dashboard">
+        <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container font-headline-sm font-bold shadow-[0_0_12px_rgba(6,182,212,0.4)]">
+          <span class="material-symbols-outlined text-[20px] text-on-primary-container">view_in_ar</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm tracking-tight text-primary leading-none">InspectAI</span>
+          <span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Vision System</span>
+        </div>
+      </div>
+      <div class="relative flex items-center bg-surface-container-low px-space-md py-space-xs rounded">
+        <label class="font-label-caps text-label-caps uppercase text-on-surface-variant mr-space-xs" for="line-selector">Line:</label>
+        <select (change)="onLineChange($event)" class="bg-transparent font-telemetry-sm text-telemetry-sm text-on-surface focus:outline-none cursor-pointer pr-space-md appearance-none" id="line-selector">
+          <option class="bg-surface-container text-on-surface" value="line-01">Line 01 - Machining</option>
+          <option class="bg-surface-container text-on-surface" value="line-02">Line 02 - SMT Assembly</option>
+          <option class="bg-surface-container text-on-surface" value="line-03">Line 03 - Precision Inspection</option>
+        </select>
+        <span class="material-symbols-outlined text-sm text-on-surface-variant pointer-events-none absolute right-space-xs">expand_more</span>
+      </div>
+    </div>
+    
+    <div class="hidden md:flex items-center gap-space-md shrink-0">
+      <div class="flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded">
+        <span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#4edea3] animate-pulse"></span>
+        <span class="font-telemetry-sm text-telemetry-sm text-on-surface font-medium">System Connected</span>
+        <span class="font-telemetry-sm text-telemetry-sm text-on-surface-variant">•</span>
+        <span class="font-telemetry-sm text-telemetry-sm text-secondary font-medium">60 FPS</span>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-space-md shrink-0">
+      <div class="flex items-center gap-space-xs">
+        <div class="flex flex-col text-right">
+          <span class="font-body-sm text-body-sm text-on-surface font-medium leading-tight">Elena Rostova</span>
+          <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">QA Lead</span>
+        </div>
+        <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-telemetry-sm font-semibold">
+          <span class="material-symbols-outlined text-[18px]">person</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SIDEBAR FIXE AVEC ROUTER-LINK ACTIF -->
+<aside class="fixed left-0 top-16 bottom-7 w-64 bg-surface-container-lowest/95 backdrop-blur-xl z-40 flex flex-col justify-between py-space-md">
+  <div class="flex flex-col gap-space-xs">
+    <div class="px-space-md py-space-xs">
+      <span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Navigation Console</span>
+    </div>
+    <nav class="flex flex-col gap-space-xs px-space-sm">
+      <a routerLink="/dashboard" routerLinkActive="bg-primary-container text-on-primary-container font-semibold shadow-[0_0_12px_rgba(6,182,212,0.25)]" [routerLinkActiveOptions]="{exact: true}"
+         class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md">
+        General Dashboard
+      </a>
+      <a routerLink="/live-inspection" routerLinkActive="bg-primary-container text-on-primary-container font-semibold shadow-[0_0_12px_rgba(6,182,212,0.25)]"
+         class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md">
+        Live Inspection
+      </a>
+      <a routerLink="/rejects-gallery" routerLinkActive="bg-primary-container text-on-primary-container font-semibold shadow-[0_0_12px_rgba(6,182,212,0.25)]"
+         class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md">
+        Rejects Gallery
+      </a>
+    </nav>
+  </div>
+  
+  <div class="px-space-md flex flex-col gap-space-sm">
+    <div class="bg-surface-container-low p-space-sm rounded flex flex-col gap-space-xs">
+      <div class="flex items-center justify-between">
+        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Inference Engine</span>
+        <span class="font-telemetry-sm text-telemetry-sm text-secondary">CUDA 0</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Latency</span>
+        <span class="font-telemetry-sm text-telemetry-sm text-primary">16.4 ms</span>
+      </div>
+      <div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+        <div class="bg-primary h-full w-[45%]"></div>
+      </div>
+    </div>
+    <div class="flex items-center justify-between py-space-xs">
+      <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Optical Stream</span>
+      <span class="font-telemetry-sm text-telemetry-sm text-secondary font-medium">ACTIVE</span>
+    </div>
+  </div>
+</aside>
+
+<!-- CONTENU VARIABLE DE LA PAGE -->
+<div class="pl-64">
+  <main class="relative w-full pt-16 pb-7 bg-surface min-h-[calc(100vh-1.75rem)]">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<!-- FOOTER FIXE PARTAGÉ -->
+<footer class="fixed bottom-0 left-0 right-0 h-7 z-50 bg-surface-container-lowest/95 backdrop-blur-md flex items-center justify-between px-gutter text-on-surface-variant select-none shadow-[0_-1px_6px_rgba(0,0,0,0.4)]">
+  <div class="flex items-center gap-space-lg">
+    <div class="flex items-center gap-space-xs">
+      <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+      <span class="font-label-caps text-label-caps uppercase text-on-surface">TwinCAT3: CONNECTED</span>
+    </div>
+    <div class="hidden sm:flex items-center gap-space-xs">
+      <span class="font-label-caps text-label-caps uppercase">Exposure:</span>
+      <span class="font-telemetry-sm text-telemetry-sm text-primary">1.8 ms</span>
+    </div>
+    <div class="hidden md:flex items-center gap-space-xs">
+      <span class="font-label-caps text-label-caps uppercase">Magnification:</span>
+      <span class="font-telemetry-sm text-telemetry-sm text-on-surface">0.045 mm/px</span>
+    </div>
+  </div>
+  <div class="flex items-center gap-space-md">
+    <div class="flex items-center gap-space-xs">
+      <span class="font-label-caps text-label-caps uppercase">Health:</span>
+      <span class="font-telemetry-sm text-telemetry-sm text-secondary">NOMINAL (99.98%)</span>
+    </div>
+    <div class="hidden lg:flex items-center gap-space-xs">
+      <span class="font-label-caps text-label-caps uppercase">Buffer:</span>
+      <span class="font-telemetry-sm text-telemetry-sm text-on-surface-variant">0 drops</span>
+    </div>
+  </div>
+</footer>
