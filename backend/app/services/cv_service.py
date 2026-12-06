@@ -1,6 +1,6 @@
 import cv2 as cv
 import numpy as np
-from app.core.config import settings
+from app.core.configure import settings
 from app.schemas.inspection import Dimensions
 
 class CVService:
@@ -25,11 +25,11 @@ class CVService:
     @classmethod
     def extract_dimensions(cls, img_bgr: np.ndarray) -> tuple[np.ndarray, Dimensions]:
         """DDetects the external contours of the piece and calculates its dimensions in mm."""
-        normalized = cls.normalize_illumination(img_bgr)
+        normalized = cls.balance_metallic_lighting(img_bgr)
         gray = cv.cvtColor(normalized, cv.COLOR_BGR2GRAY)
-        blurred = cv.GaussianBlur(gray, (7, 7), cv.BORDER_DEFAULT)
+        blurred = cv.GaussianBlur(gray, (5, 5), cv.BORDER_DEFAULT)
         
-        edges = cv.Canny(blurred, 50, 150)
+        edges = cv.Canny(blurred, 40, 120)
         dilated = cv.dilate(edges, np.ones((3, 3), np.uint8), iterations=2)
         
         contours, _ = cv.findContours(dilated, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)
