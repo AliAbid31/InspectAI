@@ -11,16 +11,16 @@ dl_service = DeepLearningService()
 async def inspect_image(file: UploadFile = File(...)):
     if not file.content_type.startswith("image/"):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid file type. Please upload an image.")
+
     contents = await file.read()
     try:
         img_bgr = cv_service.decode_image(contents)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
-
     processed_image, dimensions = cv_service.extract_dimensions(img_bgr)
-    
-    has_defect, confidence, mask_b64 = dl_service.run_inference(processed_image)
+
+    has_defect, confidence, mask_b64 = dl_service.predict(processed_image)
 
     return InspectionResponse(
         verdict="FAIL" if has_defect else "PASS",

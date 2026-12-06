@@ -25,7 +25,7 @@ class CVService:
     @classmethod
     def extract_dimensions(cls, img_bgr: np.ndarray) -> tuple[np.ndarray, Dimensions]:
         """DDetects the external contours of the piece and calculates its dimensions in mm."""
-        normalized = cls.balance_metallic_lighting(img_bgr)
+        normalized = cls.normalize_illumination(img_bgr)
         gray = cv.cvtColor(normalized, cv.COLOR_BGR2GRAY)
         blurred = cv.GaussianBlur(gray, (5, 5), cv.BORDER_DEFAULT)
         
