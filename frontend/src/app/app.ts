@@ -7,9 +7,9 @@ import { InspectionService } from './services/inspection.service';
   selector: 'app-root',
   standalone: true,
   imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
-  templateUrl: './app.component.html'
+  templateUrl: './app.html'
 })
-export class AppComponent {
+export class App {
   constructor(public inspectionService: InspectionService) {}
 
   onLineChange(event: Event) {

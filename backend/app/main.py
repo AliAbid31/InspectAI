@@ -11,6 +11,12 @@ app = FastAPI(
 
 app.include_router(inspect.router, prefix=settings.API_V1_STR, tags=["Inspection"])
 
+origins = [
+    "http://localhost:4200", 
+]
+
+app.allow_origins = [origin for origin in origins]  
+
 @app.get("/health", tags=["Health"])
 async def health_check():
     return {"status": "healthy", "device": settings.DEVICE}
